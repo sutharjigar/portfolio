@@ -10,9 +10,8 @@ export function ThemeToggle() {
 
   // Avoid hydration mismatch
   useEffect(() => setMounted(true), []);
-  if (!mounted) return <div className="w-9 h-9" />;
+  if (!mounted) return <div className="h-8 w-8" aria-hidden />;
 
-  // Use resolvedTheme (actual rendered state) instead of theme (which might be "system")
   const isDark = resolvedTheme === "dark";
 
   return (
@@ -20,17 +19,17 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="relative rounded-full w-9 h-9 transition-all hover:bg-primary/10 hover:text-primary"
-      aria-label="Toggle theme"
+      className="relative text-muted-foreground hover:text-foreground"
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
       <Sun
-        className={`absolute h-[1.1rem] w-[1.1rem] text-yellow-500 transition-all duration-300 ${
-          isDark ? "opacity-0 rotate-90 scale-0" : "opacity-100 rotate-0 scale-100"
+        className={`absolute size-4 transition-all duration-300 ${
+          isDark ? "scale-0 rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100"
         }`}
       />
       <Moon
-        className={`absolute h-[1.1rem] w-[1.1rem] text-primary transition-all duration-300 ${
-          isDark ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-0"
+        className={`absolute size-4 transition-all duration-300 ${
+          isDark ? "scale-100 rotate-0 opacity-100" : "scale-0 -rotate-90 opacity-0"
         }`}
       />
     </Button>

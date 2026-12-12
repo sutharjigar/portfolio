@@ -1,11 +1,13 @@
-import BlogSection from "../components/blogSection";
-import Common from "../components/common";
+import type { Metadata } from "next";
+import PageShell from "@/app/components/shared/PageShell";
+import BlogSection from "@/app/components/blogSection";
 
-export default async function Blogs() {
+export const metadata: Metadata = { title: "Writing" };
+
+export default function Blogs() {
   return (
-    <main className="flex items-start justify-center w-full flex-col px-6 py-10 sm:px-10 min-h-screen max-w-3xl mx-auto">
-      <Common />
+    <PageShell>
       <BlogSection />
-    </main>
+    </PageShell>
   );
 }

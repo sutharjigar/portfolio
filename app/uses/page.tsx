@@ -1,10 +1,19 @@
-import Common from "@/app/components/common";
-import UserSection from "../components/userSection";
-export default function Contact() {
+import type { Metadata } from "next";
+import PageShell from "@/app/components/shared/PageShell";
+import PageHeader from "@/app/components/shared/PageHeader";
+import UserSection from "@/app/components/userSection";
+
+export const metadata: Metadata = { title: "Stack" };
+
+export default function Uses() {
   return (
-    <main className="flex items-start justify-center w-full flex-col px-6 py-10 sm:px-10 min-h-screen max-w-3xl mx-auto">
-      <Common />
+    <PageShell>
+      <PageHeader
+        eyebrow="Stack"
+        title="Tools I build with"
+        description="The languages, frameworks, infrastructure and AI tooling I reach for in production work."
+      />
       <UserSection />
-    </main>
+    </PageShell>
   );
 }

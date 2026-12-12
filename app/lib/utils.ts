@@ -47,6 +47,21 @@ export function parseRSSXML(xml: string): MediumPost[] {
   });
 }
 
+/** Plain-text message body shared by every contact channel */
+export function buildContactMessage(name: string, email: string, subject: string, message: string): string {
+  return [
+    "Hi Jigar! 👋",
+    "",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    subject ? `Subject: ${subject}` : null,
+    "",
+    message,
+  ]
+    .filter((l): l is string => l !== null)
+    .join("\n");
+}
+
 /** Build a pre-filled LinkedIn message URL from contact form fields */
 export function buildLinkedinMessageUrl(
   recipientSlug: string,
@@ -55,17 +70,13 @@ export function buildLinkedinMessageUrl(
   subject: string,
   message: string
 ): string {
-  const body = [
-    "Hi Jigar! 👋",
-    "",
-    `Name: ${name}`,
-    `Email: ${email}`,
-    subject ? `Subject: ${subject}` : "",
-    "",
-    message,
-  ]
-    .filter((l) => l !== undefined)
-    .join("\n");
-
+  const body = buildContactMessage(name, email, subject, message);
   return `https://www.linkedin.com/messaging/compose?to=${recipientSlug}&body=${encodeURIComponent(body)}`;
+}
+
+/** Build a mailto: URL with the subject and body pre-filled */
+export function buildMailtoUrl(to: string, name: string, email: string, subject: string, message: string): string {
+  const body = buildContactMessage(name, email, "", message);
+  const subj = subject || `Hello from ${name}`;
+  return `mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
 }

@@ -1,23 +1,23 @@
-import type { LucideIcon } from "lucide-react";
-
 interface SectionHeaderProps {
-  icon: LucideIcon;
+  index: string;
   title: string;
+  description?: string;
 }
 
 /**
- * Reusable section heading used across About, Blog, Contact, and Stack pages.
+ * Numbered section heading used on the About page.
  *
- * @example
- * <SectionHeader icon={Briefcase} title="Experience" />
+ * @example <SectionHeader index="01" title="Experience" />
  */
-export default function SectionHeader({ icon: Icon, title }: SectionHeaderProps) {
+export default function SectionHeader({ index, title, description }: SectionHeaderProps) {
   return (
-    <div className="flex items-center gap-2.5 mb-6">
-      <div className="p-1.5 rounded-md bg-primary/10 text-primary">
-        <Icon className="w-4 h-4" />
+    <div className="mb-6">
+      <div className="flex items-center gap-3">
+        <span className="eyebrow text-primary">{index}</span>
+        <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
+        <span className="h-px flex-1 bg-border" aria-hidden />
       </div>
-      <h2 className="text-base font-semibold text-foreground tracking-tight">{title}</h2>
+      {description && <p className="mt-2 text-sm text-muted-foreground">{description}</p>}
     </div>
   );
 }

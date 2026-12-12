@@ -1,30 +1,53 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/app/components/themeProvider";
+import Navbar from "@/app/components/navbar";
+import Footer from "@/app/components/footer";
+import { NAME, ROLE } from "@/app/lib/data";
+import { PORTFOLIO_URL } from "@/app/lib/constants";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+
+const description =
+  "Backend Software Engineer with 3+ years of experience building scalable production systems in Node.js, TypeScript, NestJS, PostgreSQL and Redis.";
 
 export const metadata: Metadata = {
-  title: "Jigar Suthar — Software Engineer",
-  description:
-    "Software Engineer with 2+ years of experience building scalable, low-latency backend systems for real-time trading and financial analytics. Skilled in Node.js, TypeScript, PostgreSQL, Redis, RabbitMQ, and WebSocket architectures.",
+  metadataBase: new URL(PORTFOLIO_URL),
+  title: { default: `${NAME} — ${ROLE}`, template: `%s · ${NAME}` },
+  description,
+  authors: [{ name: NAME, url: PORTFOLIO_URL }],
+  openGraph: {
+    title: `${NAME} — ${ROLE}`,
+    description,
+    url: PORTFOLIO_URL,
+    siteName: NAME,
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: `${NAME} — ${ROLE}`, description },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
+    { media: "(prefers-color-scheme: dark)", color: "#16181c" },
+  ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jetbrains.variable}`}>
+      <body className="min-h-screen flex flex-col">
         <ThemeProvider>
-          <TooltipProvider>{children}</TooltipProvider>
+          <TooltipProvider>
+            <Navbar />
+            <div className="flex-1 overflow-x-clip">{children}</div>
+            <Footer />
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

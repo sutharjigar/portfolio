@@ -1,11 +1,13 @@
-import Common from "../components/common";
-import Newsletter from "../components/newsLetterSection";
+import type { Metadata } from "next";
+import PageShell from "@/app/components/shared/PageShell";
+import Newsletter from "@/app/components/newsLetterSection";
 
-export default function Contact() {
+export const metadata: Metadata = { title: "Newsletter" };
+
+export default function NewsletterPage() {
   return (
-    <main className="flex items-center justify-between w-full flex-col p-8 min-h-screen">
-      <Common />
+    <PageShell>
       <Newsletter />
-    </main>
+    </PageShell>
   );
 }

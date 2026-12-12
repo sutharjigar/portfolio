@@ -1,13 +1,36 @@
 // ─── Shared TypeScript Interfaces ──────────────────────────────────────────
 
+export interface Stat {
+  value: string;
+  label: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  note?: string;
+  period: string;
+  location: string;
+  current?: boolean;
+  bullets: string[];
+}
+
 export interface Project {
   id: number;
-  emoji: string;
+  slug: string;
   title: string;
-  short: string;
+  /** Employer + period, shown on the case-study page */
+  company?: string;
+  period?: string;
+  /** Headline numbers, taken from the resume */
+  results: Stat[];
+  /** Ordered pipeline steps, rendered as a flow diagram when provided */
+  architecture?: string[];
+  kind: string;
+  summary: string;
   points: string[];
   tags: string[];
-  github: string;
+  link?: { href: string; label: string };
 }
 
 export interface SkillCategory {
@@ -24,7 +47,6 @@ export interface StackItem {
 export interface StackSection {
   icon: React.ElementType;
   title: string;
-  color: string;
   items: StackItem[];
 }
 
@@ -37,6 +59,8 @@ export interface MediumPost {
   categories: string[];
 }
 
+export type ContactChannel = "email" | "linkedin" | "x";
+
 export interface ContactFormData {
   name: string;
   email: string;
@@ -48,5 +72,5 @@ export interface ContactInfoItem {
   icon: React.ElementType;
   label: string;
   value: string;
-  color: string;
+  href?: string;
 }

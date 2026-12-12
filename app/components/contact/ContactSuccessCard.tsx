@@ -1,44 +1,56 @@
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { CONTACT_EMAIL } from "@/app/lib/constants";
+import type { ContactChannel } from "@/app/lib/types";
 
-interface ContactSuccessCardProps {
+interface Props {
+  channel: ContactChannel;
+  copied: boolean;
   onReset: () => void;
 }
 
-export function ContactSuccessCard({ onReset }: ContactSuccessCardProps) {
+export function ContactSuccessCard({ channel, copied, onReset }: Props) {
   return (
     <motion.div
-      initial={{ scale: 0.9, opacity: 0 }}
+      role="status"
+      initial={{ scale: 0.97, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ type: "spring", stiffness: 300 }}
+      transition={{ type: "spring", stiffness: 300, damping: 26 }}
+      className="surface border-primary/30 bg-accent/40 px-6 py-12 text-center"
     >
-      <Card className="border-primary/30 bg-primary/5 overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-        <CardContent className="px-6 py-10 text-center">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 300, delay: 0.1 }}
-          >
-            <CheckCircle2 className="w-12 h-12 text-primary mx-auto mb-4" />
-          </motion.div>
-          <div className="font-semibold text-foreground text-base">Opened LinkedIn! 🎉</div>
-          <p className="text-sm text-muted-foreground mt-1.5">
-            Your message is pre-filled in LinkedIn - just hit <strong>Send</strong> to
-            reach me!
+      <CheckCircle2 className="mx-auto mb-4 size-9 text-primary" aria-hidden />
+      {channel === "email" ? (
+        <>
+          <h2 className="text-base font-semibold">Your mail app should be open</h2>
+          <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
+            Hit <strong className="text-foreground">Send</strong> there. Nothing opened? Write to me at{" "}
+            <a className="animated-link font-medium text-primary" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
+            </a>
+            .
           </p>
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-5 border-primary/30 text-primary hover:bg-primary/10"
-            onClick={onReset}
-          >
-            Send another
-          </Button>
-        </CardContent>
-      </Card>
+        </>
+      ) : channel === "linkedin" ? (
+        <>
+          <h2 className="text-base font-semibold">LinkedIn is open</h2>
+          <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
+            Your message is pre-filled — just hit <strong className="text-foreground">Send</strong> there to reach me.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2 className="text-base font-semibold">{copied ? "Message copied — X is open" : "X is open"}</h2>
+          <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
+            {copied
+              ? "Open a direct message on my profile and paste it in. If the message button is missing, my DMs are closed — use LinkedIn or email instead."
+              : "Your browser blocked clipboard access, so go back and copy your message before sending it to me on X."}
+          </p>
+        </>
+      )}
+      <Button variant="outline" size="lg" className="mt-6" onClick={onReset}>
+        Write another
+      </Button>
     </motion.div>
   );
 }

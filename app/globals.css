@@ -4,64 +4,59 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ══════════════════════════════════════════
-   LIGHT MODE — White + Blue
-══════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════
+   DESIGN TOKENS
+   Warm paper + ink neutrals with a single teal accent.
+   Light: editorial paper.  Dark: quiet graphite.
+══════════════════════════════════════════════════════════ */
 :root {
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.12 0.03 264);
+  --background: oklch(0.985 0.004 95);
+  --foreground: oklch(0.22 0.012 260);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.12 0.03 264);
+  --card-foreground: oklch(0.22 0.012 260);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.12 0.03 264);
-  --primary: oklch(0.48 0.23 264);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.03 240);
-  --secondary-foreground: oklch(0.28 0.12 264);
-  --muted: oklch(0.96 0.015 240);
-  --muted-foreground: oklch(0.52 0.05 264);
-  --accent: oklch(0.92 0.06 240);
-  --accent-foreground: oklch(0.25 0.12 264);
+  --popover-foreground: oklch(0.22 0.012 260);
+  --primary: oklch(0.48 0.1 185);
+  --primary-foreground: oklch(0.99 0.004 95);
+  --secondary: oklch(0.955 0.006 95);
+  --secondary-foreground: oklch(0.3 0.012 260);
+  --muted: oklch(0.962 0.005 95);
+  --muted-foreground: oklch(0.5 0.012 260);
+  --accent: oklch(0.95 0.025 185);
+  --accent-foreground: oklch(0.36 0.08 185);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.90 0.025 240);
-  --input: oklch(0.93 0.025 240);
-  --ring: oklch(0.48 0.23 264);
+  --border: oklch(0.915 0.006 95);
+  --input: oklch(0.89 0.006 95);
+  --ring: oklch(0.48 0.1 185);
   --radius: 0.75rem;
-  /* glow / gradient helpers */
-  --glow-primary: oklch(0.48 0.23 264 / 0.15);
-  --gradient-start: oklch(0.48 0.23 264);
-  --gradient-end: oklch(0.55 0.20 220);
+  --success: oklch(0.6 0.15 150);
 }
 
-/* ══════════════════════════════════════════
-   DARK MODE — Deep Navy + Electric Blue (LangChain style)
-══════════════════════════════════════════ */
 .dark {
-  --background: oklch(0.095 0.02 264);
-  --foreground: oklch(0.94 0.01 240);
-  --card: oklch(0.135 0.025 264);
-  --card-foreground: oklch(0.92 0.01 240);
-  --popover: oklch(0.13 0.02 264);
-  --popover-foreground: oklch(0.92 0.01 240);
-  --primary: oklch(0.62 0.22 264);
-  --primary-foreground: oklch(0.095 0.02 264);
-  --secondary: oklch(0.18 0.04 264);
-  --secondary-foreground: oklch(0.85 0.04 240);
-  --muted: oklch(0.16 0.03 264);
-  --muted-foreground: oklch(0.58 0.06 240);
-  --accent: oklch(0.20 0.06 264);
-  --accent-foreground: oklch(0.90 0.04 240);
+  --background: oklch(0.155 0.006 260);
+  --foreground: oklch(0.95 0.004 95);
+  --card: oklch(0.19 0.007 260);
+  --card-foreground: oklch(0.95 0.004 95);
+  --popover: oklch(0.2 0.007 260);
+  --popover-foreground: oklch(0.95 0.004 95);
+  --primary: oklch(0.8 0.115 185);
+  --primary-foreground: oklch(0.17 0.02 200);
+  --secondary: oklch(0.23 0.008 260);
+  --secondary-foreground: oklch(0.9 0.004 95);
+  --muted: oklch(0.22 0.008 260);
+  --muted-foreground: oklch(0.7 0.012 260);
+  --accent: oklch(0.26 0.03 190);
+  --accent-foreground: oklch(0.88 0.08 185);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.22 0.04 264);
-  --input: oklch(0.19 0.04 264);
-  --ring: oklch(0.62 0.22 264);
-  --glow-primary: oklch(0.62 0.22 264 / 0.20);
-  --gradient-start: oklch(0.62 0.22 264);
-  --gradient-end: oklch(0.55 0.20 220);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.8 0.115 185);
+  --success: oklch(0.78 0.16 150);
 }
 
 @theme inline {
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -77,6 +72,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -90,71 +86,80 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground transition-colors duration-300;
-  }
   html {
     @apply font-sans scroll-smooth;
   }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 28%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 }
 
-/* ══════════════════════════════════════════
+/* ══════════════════════════════════════════════════════════
    UTILITIES
-══════════════════════════════════════════ */
+══════════════════════════════════════════════════════════ */
 
-/* gradient text */
-.gradient-text {
-  background: linear-gradient(
-    135deg,
-    var(--gradient-start) 0%,
-    var(--gradient-end) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@layer components {
+/* small mono label — section numbers, meta, eyebrows */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
 
-/* glowing card border on hover */
-.glow-card {
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+/* flat bordered surface with a quiet hover state */
+.surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
-.glow-card:hover {
-  box-shadow: 0 0 0 1px var(--primary), 0 4px 24px var(--glow-primary);
-  border-color: var(--primary);
+.surface-hover:hover {
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+  box-shadow: 0 8px 28px -12px color-mix(in oklch, var(--primary) 30%, transparent);
 }
 
-/* subtle dot grid background */
-.dot-grid {
-  background-image: radial-gradient(
-    circle,
-    oklch(0.48 0.23 264 / 0.12) 1px,
-    transparent 1px
-  );
-  background-size: 24px 24px;
+/* soft gradient wash behind the hero */
+.hero-wash {
+  background:
+    radial-gradient(60% 55% at 12% 0%, color-mix(in oklch, var(--primary) 12%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 95% 10%, color-mix(in oklch, var(--primary) 6%, transparent), transparent 70%);
 }
-.dark .dot-grid {
-  background-image: radial-gradient(
-    circle,
-    oklch(0.62 0.22 264 / 0.10) 1px,
-    transparent 1px
-  );
+
+/* fine grid, masked to fade out */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(70% 70% at 30% 0%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(70% 70% at 30% 0%, #000 20%, transparent 75%);
 }
 
 /* animated underline link */
 .animated-link {
-  position: relative;
-  display: inline-block;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.25s ease, color 0.2s ease;
 }
-.animated-link::after {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 1.5px;
-  bottom: -1px;
-  left: 0;
-  background: var(--primary);
-  transition: width 0.25s ease;
+.animated-link:hover {
+  background-size: 100% 1px;
 }
-.animated-link:hover::after {
-  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
