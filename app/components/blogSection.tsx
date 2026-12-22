@@ -38,8 +38,8 @@ export default function BlogSection() {
     <>
       <PageHeader
         eyebrow="Writing"
-        title="Notes on building backends"
-        description="Articles on backend engineering, system design and the things I build — synced from Medium."
+        title="Notes on building with AI and backends"
+        description="Articles on AI engineering, backend systems, system design and the things I build — synced from Medium."
       />
 
       <div className="pb-24">

@@ -13,18 +13,18 @@ import { CONTACT_EMAIL, CONTACT_LOCATION, CONTACT_PHONE, NPM_PACKAGE_URL } from 
 // ── Identity ──────────────────────────────────────────────────────────────
 
 export const NAME = "Jigar Suthar";
-export const ROLE = "Backend Software Engineer";
+export const ROLE = "Full Stack AI Engineer";
 export const TAGLINE =
-  "I build fast, reliable backend systems — APIs, real-time services and data migrations that hold up in production.";
+  "I build full stack products with AI at their core — fast TypeScript backends, React frontends and agentic workflows that hold up in production.";
 
 // ── Summary ───────────────────────────────────────────────────────────────
 
 export const SUMMARY = [
-  "Backend engineer with 3+ years of experience building scalable production systems in Node.js, TypeScript, NestJS, PostgreSQL and Redis. Strong foundation in algorithms and system design.",
-  "I also work AI-assisted: I use agentic coding tools, with AI agents and parallel sub-agents, to speed up design, coding, review and testing, while keeping full ownership of quality.",
+  "Full stack AI engineer with 3+ years of experience shipping scalable production systems across Node.js, TypeScript, NestJS, React, PostgreSQL and Redis. Strong foundation in algorithms and system design.",
+  "I build and work with AI agents day to day: agentic coding tools and parallel sub-agents speed up design, coding, review and testing, and I bring the same agent-driven approach to the products I build, while keeping full ownership of quality.",
 ];
 
-export const HERO_TAGS = ["Node.js", "TypeScript", "NestJS", "PostgreSQL", "Redis"];
+export const HERO_TAGS = ["TypeScript", "React", "Node.js", "NestJS", "AI Agents", "PostgreSQL"];
 
 export const STATS: Stat[] = [
   { value: "90K+", label: "Live users served" },
@@ -164,7 +164,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   { icon: Server, label: "Backend", items: ["Node.js", "NestJS", "Express.js", "REST APIs", "WebSockets", "Microservices", "Event-Driven Architecture", "RabbitMQ"] },
   { icon: Database, label: "Databases", items: ["PostgreSQL", "MongoDB", "Redis", "TypeORM", "Mongoose", "Database Migration", "Query Optimization"] },
   { icon: Globe, label: "Frontend", items: ["React.js", "Redux Toolkit", "HTML5", "CSS3"] },
-  { icon: Sparkles, label: "AI Tools", items: ["Claude Code", "Google Antigravity", "AI Agents", "Sub-Agents", "Prompt Engineering", "AI-Assisted Development"] },
+  { icon: Sparkles, label: "AI Engineering", items: ["LLM APIs", "AI Agents", "Sub-Agents", "Tool Use / MCP", "Prompt Engineering", "Claude Code", "Google Antigravity", "AI-Assisted Development"] },
   { icon: Cloud, label: "Cloud & DevOps", items: ["AWS (CloudWatch, Secrets Manager)", "Docker", "Linux", "PM2", "Git", "CI/CD"] },
   { icon: Cpu, label: "Core CS", items: ["Data Structures & Algorithms", "System Design", "Distributed Systems", "OOP", "Caching", "Scalability"] },
 ];
@@ -217,7 +217,7 @@ export const STACK_SECTIONS: StackSection[] = [
   },
   {
     icon: Sparkles,
-    title: "AI-assisted development",
+    title: "AI engineering",
     items: [
       { name: "Claude Code", description: "Agentic coding for design, implementation, review and testing — with parallel sub-agents on independent tasks." },
       { name: "Google Antigravity", description: "Agent-first IDE I use alongside Claude Code." },

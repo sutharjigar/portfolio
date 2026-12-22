@@ -60,7 +60,7 @@ export default function ContactSection() {
       <PageHeader
         eyebrow="Contact"
         title="Let’s build something"
-        description="Open to full-time backend roles, collaborations and interesting problems. Email is the fastest way to reach me — LinkedIn and X work too."
+        description="Open to full-time full stack and AI engineering roles, collaborations and interesting problems. Email is the fastest way to reach me — LinkedIn and X work too."
         aside={<ContactAvailability />}
       />
       <div className="space-y-6 pb-24">

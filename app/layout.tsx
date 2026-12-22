@@ -12,7 +12,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 const description =
-  "Backend Software Engineer with 3+ years of experience building scalable production systems in Node.js, TypeScript, NestJS, PostgreSQL and Redis.";
+  "Full Stack AI Engineer with 3+ years of experience building scalable production systems and AI agent workflows in TypeScript, Node.js, NestJS, React, PostgreSQL and Redis.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(PORTFOLIO_URL),
