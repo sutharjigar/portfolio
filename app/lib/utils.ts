@@ -26,6 +26,11 @@ export function stripHtml(html: string, maxLength = 180): string {
     .slice(0, maxLength);
 }
 
+/** Allow only https URLs; the feed arrives through a third-party proxy, so treat it as untrusted */
+function safeUrl(url: string): string {
+  return url.startsWith("https://") ? url : "";
+}
+
 /** Parse Medium RSS XML string into MediumPost array */
 export function parseRSSXML(xml: string): MediumPost[] {
   const parser = new DOMParser();
@@ -34,14 +39,14 @@ export function parseRSSXML(xml: string): MediumPost[] {
 
   return items.map((item) => {
     const title = item.querySelector("title")?.textContent ?? "";
-    const link = item.querySelector("link")?.nextSibling?.textContent?.trim() ?? "";
+    const link = safeUrl(item.querySelector("link")?.nextSibling?.textContent?.trim() ?? "");
     const pubDate = item.querySelector("pubDate")?.textContent ?? "";
     const description = item.querySelector("description")?.textContent ?? "";
     const categories = Array.from(item.querySelectorAll("category")).map(
       (c) => c.textContent ?? ""
     );
     const imgMatch = description.match(/<img[^>]+src="([^">]+)"/);
-    const thumbnail = imgMatch ? imgMatch[1] : "";
+    const thumbnail = safeUrl(imgMatch ? imgMatch[1] : "");
 
     return { title, link, pubDate, description, thumbnail, categories };
   });

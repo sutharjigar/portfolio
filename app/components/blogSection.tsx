@@ -70,7 +70,7 @@ export default function BlogSection() {
               {posts.map((post, i) => (
                 <motion.li key={post.link || i} {...reveal(Math.min(i, 5) * 0.04)}>
                   <a
-                    href={post.link}
+                    href={post.link || MEDIUM_PROFILE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group surface surface-hover block p-5"
